@@ -12,7 +12,6 @@ import org.lwjgl.glfw.GLFW;
 
 public final class JustRaidClient implements ClientModInitializer {
     private static KeyBinding openMenuKey;
-
     private static final KeyBinding.Category JUSTRAID_CATEGORY =
             KeyBinding.Category.create(Identifier.of("justraid", "main"));
 
@@ -35,14 +34,13 @@ public final class JustRaidClient implements ClientModInitializer {
             }
         });
 
-        System.out.println("[JustRaid] Client initialized.");
+        System.out.println("[JustRaid] Client initialized. Press Right Shift to open the menu.");
     }
 
     public static void showNotice(String message) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player != null) {
-            client.player.sendMessage(
-                    Text.literal("[JustRaid] " + message), true);
+            client.player.sendMessage(Text.literal("[JustRaid] " + message), true);
         }
     }
 }

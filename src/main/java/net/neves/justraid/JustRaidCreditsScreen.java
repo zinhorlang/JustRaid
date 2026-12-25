@@ -21,7 +21,8 @@ public final class JustRaidCreditsScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Use a plain dark backdrop instead of the blur pipeline for Android compatibility.
+        context.fill(0, 0, this.width, this.height, 0xD9000000);
         int cx = this.width / 2;
         int cy = this.height / 2;
         context.fill(cx - 125, cy - 55, cx + 125, cy + 75, 0xE6101420);

@@ -58,7 +58,9 @@ public final class JustRaidScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Avoid Minecraft's background blur pipeline: some Android/OpenGL
+        // launchers can throw "Can only blur once per frame" when opening screens.
+        context.fill(0, 0, this.width, this.height, 0xD9000000);
         int centerX = this.width / 2;
         int panelWidth = 250;
         int panelHeight = 205;
