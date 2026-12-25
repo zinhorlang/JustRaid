@@ -7,10 +7,14 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public final class JustRaidClient implements ClientModInitializer {
     private static KeyBinding openMenuKey;
+
+    private static final KeyBinding.Category JUSTRAID_CATEGORY =
+            KeyBinding.Category.create(Identifier.of("justraid", "main"));
 
     @Override
     public void onInitializeClient() {
@@ -18,7 +22,7 @@ public final class JustRaidClient implements ClientModInitializer {
                 "key.justraid.open_menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.justraid"
+                JUSTRAID_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -31,13 +35,14 @@ public final class JustRaidClient implements ClientModInitializer {
             }
         });
 
-        System.out.println("[JustRaid] Client initialized. Press Right Shift to open the menu.");
+        System.out.println("[JustRaid] Client initialized.");
     }
 
     public static void showNotice(String message) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player != null) {
-            client.player.sendMessage(Text.literal("[JustRaid] " + message), true);
+            client.player.sendMessage(
+                    Text.literal("[JustRaid] " + message), true);
         }
     }
 }
