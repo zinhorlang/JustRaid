@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "project": "JustRaid",
+  "status": "prototype",
+  "cosmetics": [
+    {
+      "id": "neves_cape_placeholder",
+      "name": "Neves Cape",
+      "type": "cape",
+      "enabled": false,
+      "note": "Placeholder only; renderer and texture are not implemented yet."
+    },
+    {
+      "id": "justraid_hat_placeholder",
+      "name": "JustRaid Hat",
+      "type": "hat",
+      "enabled": false,
+      "note": "Placeholder only; renderer and texture are not implemented yet."
+    }
+  ]
+}
